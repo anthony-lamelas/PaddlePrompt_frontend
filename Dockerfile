@@ -1,5 +1,5 @@
 # Multi-stage build for React app
-FROM node:18-alpine AS builder
+FROM node:22-alpine AS builder
 
 # Set working directory
 WORKDIR /app
@@ -17,13 +17,13 @@ COPY . .
 RUN npm run build
 
 # Production stage
-FROM node:18-alpine AS production
+FROM node:22-alpine AS production
 
 # Set working directory
 WORKDIR /app
 
 # Install serve to host the built app
-RUN npm install -g serve
+RUN npm install -g serve@14
 
 # Copy built app from builder stage
 COPY --from=builder /app/dist ./dist
